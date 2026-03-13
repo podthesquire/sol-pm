@@ -1,0 +1,29 @@
+[package]
+name = "pm-amm"
+version = "0.1.0"
+description = "AMM program for prediction market YES/NO token pairs"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "pm_amm"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { workspace = true }
+anchor-spl = { workspace = true }
+pm-shared = { path = "../shared" }
+pm-core = { path = "../pm-core", features = ["cpi"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

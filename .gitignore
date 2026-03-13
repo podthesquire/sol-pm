@@ -1,0 +1,32 @@
+.claude/
+CLAUDE.md
+NOTES.md
+PRINCIPLES.md
+SOUL.md
+
+# Rust
+target/
+Cargo.lock
+
+# Anchor
+.anchor/
+
+# Node
+node_modules/
+dist/
+
+# SDK build output
+sdk/dist/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Solana
+test-ledger/
+
+# Env
+.env

@@ -1,0 +1,29 @@
+[package]
+name = "pm-orderbook"
+version = "0.1.0"
+description = "Limit orderbook for prediction market shares"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "pm_orderbook"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { workspace = true }
+anchor-spl = { workspace = true }
+pm-shared = { path = "../shared" }
+pm-core = { path = "../pm-core", features = ["cpi"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
